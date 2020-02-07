@@ -10,3 +10,40 @@ AntRpc is a Java RPC framework. It depend on Spring framework.
 7. Data encryption and decryption during data transmission.
 8. Specify the IP address exposed by the service to simplify the configuration of multi-network card.
 
+# Architecture diagram
+![](https://raw.githubusercontent.com/wanggit/antrpc/master/docs/images/%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E5%9B%BE.jpg)
+1. Service provider submit service list to Zookeeper.
+2. Service consumer subscribe service list from Zookeeper.
+3. Zookeeper notifies service consumer the changed of the Zookeeper node.
+4. Service consumer save the service list to local storage.
+5. Service consumer call service provider.
+6. Service consumer publish the call logs to Kafka.
+7. Log analyzer subscribes logs from Kafka.
+
+## Service Consumer
+
+1. Business code call remote interface.
+2. Cglib create an dynamic proxy class and cache it, avoid repeat create.
+3. Check rate limit was enabled? Check the call times If enabled.
+4. Check circuit breaker was enabled? Check the circuit breaker status.
+5. Service register and Zookeeper node listener and Zookeeper node state keeper ensure that the service provider state is not expired. And save the service provider list for local stroage.
+6. The load balancer choose a service provider from local stroage.
+7. Serialize the parameters data into binary data.
+8. If encrypt was enabled? Then encrypt the binary data.
+9. If the data length great than 1024 bytes, compress it with bzip2 algorithm.
+10. Encode the data into protocol.
+11. Fetch a netty connection from connection pool.
+12. Publish the call logs to Kafka.
+
+## Service Provider
+
+1. Netty receive the data from Service Consumer.
+2. Decode the data from protocol.
+3. If the data was compressed, then uncompress it.
+4. If the data was encrypted, the decrypt it.
+5. Unserialize it.
+6. Finder the business bean from Spring container, and invoker it.
+7. Service register and Zookeeper node listener and Zookeeper node state keeper ensure that the service provider state is not expired. And save the service provider list for local stroage.
+
+## Call Flows
+
