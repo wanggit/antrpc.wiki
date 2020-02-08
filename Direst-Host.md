@@ -3,6 +3,9 @@ If it has many service providers, Which will be called in the development enviro
 **Example:**
 There are two servcie providers, one listening on port 6062 and the other listening on port 6063. Now make sure all requests call port 6063. We can use a direct connection configuration.
 
+# Demo
+[Download The Demo](https://github.com/wanggit/antrpc_demo/tree/master/direct_host)
+
 # Service Api Project
 Create a maven project `direct_host_api` and create interface `io.github.wanggit.antrpc.demo.api.DirectHostService`.
 ```java
