@@ -2,6 +2,7 @@
 ## Hello World Demo
 [Hello World](https://github.com/wanggit/antrpc_demo/tree/master/hello_world)
 ## Dependency
+The **Zookeeper** url is `localhost:2181`
 ```xml
 <dependency>
     <groupId>io.github.wanggit</groupId>
