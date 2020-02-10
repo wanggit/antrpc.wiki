@@ -212,3 +212,32 @@ spring.application.name=rate_limit_consumer
 antrpc.port=6061
 antrpc.zk-servers=localhost:2181
 ```
+
+# Test
+## Test Upper Method
+```bash
+for x in {1..200}
+do
+curl http://localhost:8082/rate_limit/upper?content=antrpc
+done
+```
+The result is only 10 request successed in 2 seconds. The `upper` method of the `io.github.wanggit.antrpc.demo.api.RateLimitService` tagged by `@RpcMethod(rateLimitEnable = true, limit = 10, durationInSeconds = 2)`, So it is worked.
+
+## Test Lower Method
+```bash
+for x in {1..200}
+do
+curl http://localhost:8082/rate_limit/lower?content=ANTRPC
+done
+```
+The result is only 10 requests successed in 2 seconds. The `lower` method of the `io.github.wanggit.antrpc.demo.rate_limit_provider.service.RateLimitServiceImpl` tagged by `@RpcMethod(rateLimitEnable = true, limit = 10, durationInSeconds = 2)`, So it is worked.
+**It not work on 2.0.0.RELEASE, 2.0.1.RELEASE will come soon.**
+
+## Test Trim Method
+```bash
+for x in {1..200}
+do
+curl http://localhost:8082/rate_limit/trim?content=%20%20ant%20rpc%20%20
+done
+```
+It all successed.
