@@ -45,7 +45,7 @@ The `pom.xml`
 	<dependency>
 		<groupId>io.github.wanggit</groupId>
 		<artifactId>antrpc-spring-boot-starter</artifactId>
-		<version>2.0.0.RELEASE</version>
+		<version>2.0.1.RELEASE</version>
 	</dependency>
 	<dependency>
 		<groupId>io.github.wanggit.antrpc.demo</groupId>
