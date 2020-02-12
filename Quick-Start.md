@@ -7,7 +7,7 @@ The **Zookeeper** url is `localhost:2181`
 <dependency>
     <groupId>io.github.wanggit</groupId>
     <artifactId>antrpc-spring-boot-starter</artifactId>
-    <version>2.0.0.RELEASE</version>
+    <version>2.0.1.RELEASE</version>
 </dependency>
 ```
 
@@ -42,7 +42,7 @@ Create a maven project `service_provider`. import `spring-boot` and `demo_common
 	<dependency>
 		<groupId>io.github.wanggit</groupId>
 		<artifactId>antrpc-spring-boot-starter</artifactId>
-		<version>2.0.0.RELEASE</version>
+		<version>2.0.1.RELEASE</version>
 	</dependency>
 
 	<dependency>
@@ -77,6 +77,25 @@ Create a maven project `service_provider`. import `spring-boot` and `demo_common
 		</exclusions>
 	</dependency>
 </dependencies>
+```
+The `ServiceProviderApplication` tagged by `@EnableAntRpc`.
+```java
+package io.github.wanggit.demo.service_provider;
+
+import io.github.wanggit.antrpc.boot.EnableAntRpc;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+@EnableAntRpc
+public class ServiceProviderApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(ServiceProviderApplication.class, args);
+    }
+
+}
+
 ```
 Service provider implements the `io.github.wanggit.antrpc.demo.commons.HelloService` interface.
 ```java
@@ -128,7 +147,7 @@ Create a maven project `service_consumer`. import `spring-boot` and `demo_common
 	<dependency>
 		<groupId>io.github.wanggit</groupId>
 		<artifactId>antrpc-spring-boot-starter</artifactId>
-		<version>2.0.0.RELEASE</version>
+		<version>2.0.1.RELEASE</version>
 	</dependency>
 
 	<dependency>
@@ -152,6 +171,26 @@ Create a maven project `service_consumer`. import `spring-boot` and `demo_common
 	</dependency>
 </dependencies>
 ```
+
+The `ServiceConsumerApplication` tagged by `@EnableAntRpc`.
+```java
+package io.github.wanggit.demo.service_consumer;
+
+import io.github.wanggit.antrpc.boot.EnableAntRpc;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+@EnableAntRpc
+public class ServiceConsumerApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(ServiceConsumerApplication.class, args);
+    }
+
+}
+```
+
 Create a spring controller class, and import `io.github.wanggit.antrpc.demo.commons.HelloService`
 ```java
 package io.github.wanggit.antrpc.demo1.web;
