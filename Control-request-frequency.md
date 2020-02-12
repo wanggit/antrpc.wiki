@@ -21,7 +21,7 @@ The `pom.xml`.
         <dependency>
             <groupId>io.github.wanggit</groupId>
             <artifactId>antrpc-core</artifactId>
-            <version>2.0.0.RELEASE</version>
+            <version>2.0.1.RELEASE</version>
             <scope>compile</scope>
         </dependency>
     </dependencies>
@@ -69,7 +69,7 @@ The `pom.xml`
 	<dependency>
 		<groupId>io.github.wanggit</groupId>
 		<artifactId>antrpc-spring-boot-starter</artifactId>
-		<version>2.0.1.SNAPSHOT</version>
+		<version>2.0.1.RELEASE</version>
 	</dependency>
 
 	<dependency>
@@ -148,7 +148,7 @@ The `pom.xml`.
 	<dependency>
 		<groupId>io.github.wanggit</groupId>
 		<artifactId>antrpc-spring-boot-starter</artifactId>
-		<version>2.0.1.SNAPSHOT</version>
+		<version>2.0.1.RELEASE</version>
 	</dependency>
 
 	<dependency>
