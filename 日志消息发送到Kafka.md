@@ -15,4 +15,5 @@ spring.kafka.producer.value-serializer=org.apache.kafka.common.serialization.Str
 
 `antrpc.call-log-reporter-config.kafka-topic`设置Kafka的消息topic; 
 
-`antrpc.call-log-reporter-config.type`设置为`io.github.wanggit.antrpc.client.monitor.report.KafkaLogReporter`
+`antrpc.call-log-reporter-config.type`设置为`io.github.wanggit.antrpc.client.monitor.report.KafkaLogReporter`表示使用`Kafka`日志上报器；
+
